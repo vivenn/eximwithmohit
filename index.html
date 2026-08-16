@@ -1429,6 +1429,275 @@
         transition-duration: 0.001ms !important;
       }
     }
+
+    /* =========================================================
+       MOBILE / TABLET RESPONSIVE FIX
+       ========================================================= */
+
+    @media (max-width: 1023px) {
+      html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .navbar {
+        padding: 18px 0;
+      }
+
+      .nav-inner {
+        min-height: 44px;
+      }
+
+      .logo-block {
+        max-width: calc(100% - 58px);
+      }
+
+      .logo-block .logo-name {
+        font-size: 16px;
+        line-height: 1;
+      }
+
+      .logo-block .logo-sub {
+        font-size: 7px;
+        letter-spacing: 0.13em;
+        white-space: nowrap;
+      }
+
+      .burger {
+        width: 30px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+
+      .burger span {
+        height: 1.5px;
+      }
+
+      /* Let the hero grow naturally on smaller screens.
+         This prevents the large headline from being pushed underneath the navbar. */
+      .hero {
+        height: auto;
+        min-height: 100svh;
+        align-items: stretch;
+      }
+
+      .hero-bg {
+        transform: scale(1.04);
+      }
+
+      .hero-content {
+        padding-top: 118px;
+        padding-bottom: 78px;
+      }
+
+      .hero-h1 {
+        font-size: clamp(42px, 11vw, 66px);
+        line-height: 0.96;
+        max-width: 100%;
+        letter-spacing: -0.045em;
+      }
+
+      .hero-h1 .line {
+        padding-bottom: 0.07em;
+        margin-bottom: -0.07em;
+      }
+
+      .hero-sub {
+        max-width: 620px;
+        margin-top: 22px;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      .cap-labels {
+        margin-top: 22px;
+        gap: 8px;
+      }
+
+      .cap-pill {
+        font-size: 10px;
+        padding: 8px 12px;
+      }
+
+      .hero-ctas {
+        margin-top: 26px;
+        gap: 10px;
+      }
+
+      .hero-ctas .btn {
+        min-height: 52px;
+      }
+
+      .hero-social {
+        margin-top: 30px;
+        gap: 12px;
+      }
+
+      .hero-social a {
+        width: 42px;
+        height: 42px;
+      }
+
+      .scroll-cue {
+        left: 22px;
+        bottom: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .navbar {
+        padding: 16px 0;
+      }
+
+      .logo-block .logo-name {
+        font-size: 14px;
+      }
+
+      .logo-block .logo-sub {
+        font-size: 6.5px;
+        letter-spacing: 0.10em;
+      }
+
+      .burger {
+        width: 28px;
+        height: 20px;
+      }
+
+      .hero-content {
+        padding-top: 102px;
+        padding-bottom: 68px;
+      }
+
+      .hero-h1 {
+        font-size: clamp(42px, 12.5vw, 58px);
+        line-height: 0.96;
+      }
+
+      .hero-sub {
+        margin-top: 20px;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .cap-labels {
+        margin-top: 18px;
+        gap: 7px;
+      }
+
+      .cap-pill {
+        font-size: 9px;
+        padding: 7px 10px;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 22px;
+        gap: 10px;
+      }
+
+      .hero-ctas .btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 54px;
+      }
+
+      .hero-social {
+        margin-top: 26px;
+        gap: 10px;
+      }
+
+      .hero-social a {
+        width: 40px;
+        height: 40px;
+      }
+
+      .scroll-cue {
+        display: none;
+      }
+
+      /* Mobile service cards should never inherit desktop sticky sizing. */
+      .story-right {
+        margin-top: 42px;
+      }
+
+      .story-item.mobile-item {
+        margin-bottom: 58px;
+      }
+
+      .story-imgwrap {
+        aspect-ratio: 16 / 10;
+      }
+
+      .wu-badge {
+        left: 12px;
+        bottom: -20px;
+        width: 178px;
+        padding: 18px 20px;
+      }
+
+      .wu-badge .wb-num {
+        font-size: 27px;
+      }
+
+      .map-wrap {
+        min-height: 220px;
+        margin-top: 40px;
+      }
+
+      .map-legend {
+        gap: 10px 18px;
+        margin-top: 26px;
+      }
+
+      .map-legend .lg-item {
+        font-size: 11.5px;
+      }
+
+      .cta-btns {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .cta-btns .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hero-content {
+        padding-top: 94px;
+        padding-bottom: 58px;
+      }
+
+      .hero-h1 {
+        font-size: 40px;
+      }
+
+      .hero-sub {
+        font-size: 14px;
+      }
+
+      .cap-pill {
+        font-size: 8px;
+        padding: 6px 9px;
+      }
+    }
+
   </style>
 </head>
 
@@ -2020,18 +2289,29 @@
 
       /* ---------- HERO SCROLL PARALLAX ---------- */
       if (!reduced) {
+        const isMobile = window.innerWidth < 768;
+        const isTablet = window.innerWidth >= 768 && window.innerWidth < 1024;
+
         gsap.to('#heroBg', {
-          yPercent: 12, ease: 'none',
+          yPercent: isMobile ? 5 : isTablet ? 8 : 12,
+          ease: 'none',
           scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
         });
+
         gsap.to('.hero-content', {
-          yPercent: -18, opacity: 0.3, ease: 'none',
+          yPercent: isMobile ? -5 : isTablet ? -9 : -18,
+          opacity: isMobile ? 0.7 : isTablet ? 0.5 : 0.3,
+          ease: 'none',
           scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
         });
-        gsap.to('#floatCard', {
-          yPercent: -30, ease: 'none',
-          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-        });
+
+        if (window.innerWidth >= 1024) {
+          gsap.to('#floatCard', {
+            yPercent: -30,
+            ease: 'none',
+            scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+          });
+        }
       }
 
       /* ---------- GENERIC REVEALS ---------- */
