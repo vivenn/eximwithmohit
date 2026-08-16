@@ -1141,32 +1141,109 @@
       width: 100%;
       margin-top: 60px;
       min-height: 320px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background:
+        radial-gradient(120% 140% at 18% 20%, rgba(217, 164, 65, 0.07), transparent 55%),
+        radial-gradient(90% 120% at 85% 80%, rgba(217, 164, 65, 0.05), transparent 55%),
+        linear-gradient(180deg, #0D141C 0%, #0A1017 100%);
+      box-shadow: inset 0 0 0 1px rgba(245, 244, 240, 0.03), 0 30px 60px -35px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      padding: 10px;
     }
 
     .map-svg {
       width: 100%;
       height: auto;
       display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .map-graticule {
+      fill: none;
+      stroke: rgba(245, 244, 240, 0.05);
+      stroke-width: 0.6;
+    }
+
+    .map-sphere-edge {
+      fill: none;
+      stroke: rgba(245, 244, 240, 0.08);
+      stroke-width: 1;
     }
 
     .map-country {
-      fill: #1B2531;
-      stroke: rgba(245, 244, 240, 0.10);
-      stroke-width: 0.6;
+      fill: #161F2B;
+      stroke: rgba(245, 244, 240, 0.14);
+      stroke-width: 0.55;
+      transition: fill .3s ease;
+    }
+
+    /* lane grouping — hovering one lane highlights it and dims the rest */
+    .lane {
+      cursor: pointer;
+    }
+
+    .map-wrap:has(.lane:hover) .lane {
+      transition: opacity .35s ease;
+    }
+
+    .map-wrap:has(.lane:hover) .lane:not(:hover) {
+      opacity: 0.28;
+    }
+
+    .map-route-hit {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 18;
+      pointer-events: stroke;
     }
 
     .map-route {
       fill: none;
-      stroke: var(--gold);
-      stroke-width: 1.4;
-      opacity: 0.85;
+      stroke-width: 1.5;
+      opacity: 0.9;
+      transition: stroke-width .35s ease, opacity .35s ease;
+    }
+
+    .lane:hover .map-route {
+      stroke-width: 2.3;
+      opacity: 1;
     }
 
     .map-route-glow {
       fill: none;
       stroke: var(--gold);
       stroke-width: 4;
-      opacity: 0.10;
+      opacity: 0.16;
+      filter: blur(2.5px);
+      transition: opacity .35s ease, stroke-width .35s ease;
+    }
+
+    .lane:hover .map-route-glow {
+      opacity: 0.3;
+      stroke-width: 6;
+    }
+
+    .map-route-flow {
+      fill: none;
+      stroke: var(--gold-light);
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-dasharray: 1 11;
+      opacity: 0.9;
+      animation: laneflow 1.1s linear infinite;
+    }
+
+    @keyframes laneflow {
+      to {
+        stroke-dashoffset: -12;
+      }
+    }
+
+    .map-comet {
+      fill: url(#cometGradient);
+      filter: url(#cometGlow);
     }
 
     .map-plane {
@@ -1175,6 +1252,50 @@
 
     .map-dot-pulse {
       animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .map-dot-ring {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1;
+      opacity: 0.5;
+      animation: ring 2.6s ease-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .map-dot-ring.origin-ring {
+      stroke: var(--white);
+    }
+
+    @keyframes ring {
+      0% {
+        transform: scale(0.6);
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: scale(2.6);
+        opacity: 0;
+      }
+    }
+
+    .lane:hover .map-dot-main {
+      r: 6;
+    }
+
+    .map-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      paint-order: stroke;
+      stroke: #0A1017;
+      stroke-width: 3.5;
+      stroke-linejoin: round;
+      transition: fill .3s ease;
+    }
+
+    .lane:hover .map-label {
+      fill: var(--gold-light);
     }
 
     @keyframes pulse {
@@ -1200,6 +1321,58 @@
       text-transform: uppercase;
       color: var(--muted);
       transition: opacity .4s ease;
+    }
+
+    .map-compass {
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      opacity: 0.5;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .map-scalebar {
+      position: absolute;
+      left: 22px;
+      bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.6;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .map-scalebar .bar {
+      width: 46px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--muted), transparent 0%, var(--muted) 0%);
+      position: relative;
+      border-top: 1px solid var(--muted);
+      border-bottom: 1px solid var(--muted);
+    }
+
+    .map-scalebar .bar::before,
+    .map-scalebar .bar::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 1px;
+      background: var(--muted);
+    }
+
+    .map-scalebar .bar::before {
+      left: 0;
+    }
+
+    .map-scalebar .bar::after {
+      right: 0;
     }
 
     .map-legend {
@@ -2146,6 +2319,13 @@
         <div class="map-loading" id="mapLoading">Loading map…</div>
         <!-- Real world map + routes are rendered into this SVG by JS (D3 + world-atlas geodata) -->
         <svg class="map-svg" id="worldMap" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="map-scalebar"><span class="bar"></span>Approx. scale</div>
+        <svg class="map-compass" width="34" height="34" viewBox="0 0 34 34" fill="none">
+          <circle cx="17" cy="17" r="15.5" stroke="#8D96A3" stroke-width="1"/>
+          <path d="M17 4 L20.5 16 L17 14 L13.5 16 Z" fill="#D9A441"/>
+          <path d="M17 30 L20.5 18 L17 20 L13.5 18 Z" fill="#8D96A3"/>
+          <text x="17" y="10.5" text-anchor="middle" fill="#F5F4F0" font-size="6" font-family="Inter, sans-serif" font-weight="600">N</text>
+        </svg>
       </div>
 
       <div class="map-legend reveal" data-r>
@@ -2459,7 +2639,7 @@
         });
       }
 
-      /* ---------- REAL WORLD MAP (real coastlines via d3-geo + world-atlas) ---------- */
+      /* ---------- REAL WORLD MAP (real coastlines via d3-geo + world-atlas, true great-circle lanes) ---------- */
       function animateMapReveal() {
         const routes = gsap.utils.toArray('.map-route');
         routes.forEach((path) => {
@@ -2473,7 +2653,7 @@
             });
           }
         });
-        gsap.utils.toArray('.map-svg .map-dot, .map-svg text').forEach((el, i) => {
+        gsap.utils.toArray('.map-svg .map-dot-main, .map-svg .map-label').forEach((el, i) => {
           if (reduced) { gsap.set(el, { opacity: 1 }); return; }
           gsap.fromTo(el, { opacity: 0, scale: 0.6, transformOrigin: 'center' }, {
             opacity: 1, scale: 1, duration: .6, ease: 'back.out(2)', delay: i * 0.05,
@@ -2482,6 +2662,10 @@
         });
         gsap.fromTo('.map-country', { opacity: 0 }, {
           opacity: 1, duration: 1.2, stagger: 0.002, ease: 'power1.out',
+          scrollTrigger: { trigger: '.map-wrap', start: 'top 80%' }
+        });
+        gsap.fromTo('.map-graticule', { opacity: 0 }, {
+          opacity: 1, duration: 1, ease: 'power1.out',
           scrollTrigger: { trigger: '.map-wrap', start: 'top 80%' }
         });
         ScrollTrigger.refresh();
@@ -2501,7 +2685,8 @@
           { id: 'routeFE', name: 'Far East', lon: 121.4737, lat: 31.2304, labelDy: -14 } // Shanghai, China
         ];
 
-        fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+        // Higher-resolution coastlines (50m) read far more premium than the coarse 110m set
+        fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json')
           .then(r => { if (!r.ok) throw new Error('map data request failed'); return r.json(); })
           .then(world => {
             const countries = topojson.feature(world, world.objects.countries);
@@ -2509,62 +2694,93 @@
               type: 'FeatureCollection',
               features: [ORIGIN, ...STOPS].map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] } }))
             };
-            const projection = d3.geoMercator().fitExtent([[26, 40], [W - 26, H - 30]], pointFC);
+            const projection = d3.geoMercator().fitExtent([[30, 40], [W - 30, H - 42]], pointFC);
             const path = d3.geoPath(projection);
 
             const svgSel = d3.select(svg);
             svgSel.attr('viewBox', `0 0 ${W} ${H}`);
 
-            // land masses
+            // shared defs: comet glow + flowing gradient used by every lane
+            const defs = svgSel.append('defs');
+            const cometGrad = defs.append('radialGradient').attr('id', 'cometGradient');
+            cometGrad.append('stop').attr('offset', '0%').attr('stop-color', '#FBEBC2').attr('stop-opacity', 1);
+            cometGrad.append('stop').attr('offset', '55%').attr('stop-color', '#F0C766').attr('stop-opacity', .8);
+            cometGrad.append('stop').attr('offset', '100%').attr('stop-color', '#F0C766').attr('stop-opacity', 0);
+            const glowFilter = defs.append('filter').attr('id', 'cometGlow')
+              .attr('x', '-200%').attr('y', '-200%').attr('width', '500%').attr('height', '500%');
+            glowFilter.append('feGaussianBlur').attr('stdDeviation', 2.4).attr('result', 'blur');
+            const merge = glowFilter.append('feMerge');
+            merge.append('feMergeNode').attr('in', 'blur');
+            merge.append('feMergeNode').attr('in', 'SourceGraphic');
+
+            // faint lat/long graticule for cartographic depth
+            const graticule = d3.geoGraticule().step([20, 20]);
+            svgSel.append('path').attr('class', 'map-graticule').attr('d', path(graticule()));
+
+            // land masses at true coastline resolution
             svgSel.append('g').attr('class', 'map-countries')
               .selectAll('path').data(countries.features).enter().append('path')
               .attr('class', 'map-country').attr('d', path);
 
             const [ox, oy] = projection([ORIGIN.lon, ORIGIN.lat]);
-
-            const routesG = svgSel.append('g').attr('class', 'map-routes');
-            const dotsG = svgSel.append('g').attr('class', 'map-dots');
+            const lanesG = svgSel.append('g').attr('class', 'map-lanes');
 
             STOPS.forEach((s, i) => {
               const [dx, dy] = projection([s.lon, s.lat]);
-              // gentle arc between origin and destination for a "flight lane" feel
-              const mx = (ox + dx) / 2, my = (oy + dy) / 2;
-              const dist = Math.hypot(dx - ox, dy - oy);
-              const curve = Math.min(dist * 0.28, 70);
-              const nx = -(dy - oy), ny = (dx - ox);
-              const nlen = Math.hypot(nx, ny) || 1;
-              const cx = mx + (nx / nlen) * curve * (i % 2 === 0 ? -1 : 1);
-              const cy = my + (ny / nlen) * curve * (i % 2 === 0 ? -1 : 1);
-              const d = `M${ox},${oy} Q${cx},${cy} ${dx},${dy}`;
 
-              routesG.append('path').attr('class', 'map-route-glow').attr('id', s.id + 'Glow').attr('d', d);
-              routesG.append('path').attr('class', 'map-route').attr('id', s.id).attr('d', d);
+              // true great-circle interpolation, projected through the same path generator —
+              // this is what gives real flight/shipping-lane maps their natural bow, rather than
+              // an arbitrary hand-tuned bezier offset
+              const interpolate = d3.geoInterpolate([ORIGIN.lon, ORIGIN.lat], [s.lon, s.lat]);
+              const steps = 64;
+              const coords = d3.range(steps + 1).map(t => interpolate(t / steps));
+              const d = path({ type: 'LineString', coordinates: coords });
 
-              // animated flight icon travelling the route on a loop
-              const plane = routesG.append('path')
-                .attr('class', 'map-plane').attr('d', 'M-6,0 L6,-4 L2,0 L6,4 Z').attr('opacity', reduced ? 0 : 0.95);
+              const laneG = lanesG.append('g').attr('class', 'lane').attr('tabindex', 0)
+                .attr('aria-label', ORIGIN.name + ' to ' + s.name);
+
+              // directional gradient: bright near origin, settles to gold toward the destination
+              const gradId = 'laneGrad-' + s.id;
+              const grad = defs.append('linearGradient').attr('id', gradId)
+                .attr('gradientUnits', 'userSpaceOnUse')
+                .attr('x1', ox).attr('y1', oy).attr('x2', dx).attr('y2', dy);
+              grad.append('stop').attr('offset', '0%').attr('stop-color', '#FFFFFF').attr('stop-opacity', .9);
+              grad.append('stop').attr('offset', '45%').attr('stop-color', '#D9A441');
+              grad.append('stop').attr('offset', '100%').attr('stop-color', '#F0C766');
+
+              laneG.append('path').attr('class', 'map-route-glow').attr('d', d);
+              laneG.append('path').attr('class', 'map-route').attr('id', s.id)
+                .attr('d', d).attr('stroke', `url(#${gradId})`);
+              laneG.append('path').attr('class', 'map-route-flow').attr('d', d)
+                .style('animation-delay', (i * -0.3) + 's');
+              laneG.append('path').attr('class', 'map-route-hit').attr('d', d);
+
+              // slow-travelling glowing comet marks the flow of goods along the lane
               if (!reduced) {
+                const comet = laneG.append('circle').attr('class', 'map-comet').attr('r', 3);
                 const anim = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
-                anim.setAttribute('dur', (7 + i * 1.4).toFixed(1) + 's');
+                anim.setAttribute('dur', (8 + i * 1.6).toFixed(1) + 's');
                 anim.setAttribute('repeatCount', 'indefinite');
-                anim.setAttribute('rotate', 'auto');
-                anim.setAttribute('begin', (i * 0.9) + 's');
+                anim.setAttribute('begin', (i * 1.1) + 's');
                 const mpath = document.createElementNS('http://www.w3.org/2000/svg', 'mpath');
                 mpath.setAttributeNS('http://www.w3.org/1999/xlink', 'href', '#' + s.id);
                 anim.appendChild(mpath);
-                plane.node().appendChild(anim);
+                comet.node().appendChild(anim);
               }
 
-              const dot = dotsG.append('circle').attr('class', 'map-dot map-dot-pulse')
+              laneG.append('circle').attr('class', 'map-dot-ring').attr('cx', dx).attr('cy', dy).attr('r', 5)
+                .style('animation-delay', (i * 0.35) + 's');
+              laneG.append('circle').attr('class', 'map-dot map-dot-pulse map-dot-main')
                 .attr('cx', dx).attr('cy', dy).attr('r', 4.5).attr('fill', '#D9A441');
-              dotsG.append('text').attr('x', dx).attr('y', dy + s.labelDy)
-                .attr('fill', '#C7CDD6').attr('font-size', 12).attr('font-family', 'Inter, sans-serif')
-                .attr('font-weight', 500).attr('text-anchor', 'middle').text(s.name);
+              laneG.append('text').attr('class', 'map-label').attr('x', dx).attr('y', dy + s.labelDy)
+                .attr('fill', '#C7CDD6').attr('font-size', 12)
+                .attr('text-anchor', 'middle').text(s.name);
             });
 
-            dotsG.append('circle').attr('class', 'map-dot map-dot-pulse')
-              .attr('cx', ox).attr('cy', oy).attr('r', 6.5).attr('fill', '#FFFFFF');
-            dotsG.append('text').attr('x', ox).attr('y', oy - 16)
+            const originG = svgSel.append('g').attr('class', 'map-origin');
+            originG.append('circle').attr('class', 'map-dot-ring origin-ring').attr('cx', ox).attr('cy', oy).attr('r', 7);
+            originG.append('circle').attr('class', 'map-dot map-dot-pulse').attr('cx', ox).attr('cy', oy).attr('r', 6.5).attr('fill', '#FFFFFF');
+            originG.append('text').attr('class', 'map-label').attr('x', ox).attr('y', oy - 16)
               .attr('fill', '#F5F4F0').attr('font-size', 14).attr('font-family', 'Manrope, sans-serif')
               .attr('font-weight', 700).attr('text-anchor', 'middle').text(ORIGIN.name);
 
@@ -2582,20 +2798,20 @@
             <ellipse cx="560" cy="120" rx="150" ry="60"/><ellipse cx="700" cy="230" rx="130" ry="90"/>
             <ellipse cx="820" cy="140" rx="100" ry="55"/>
           </g>
-          <path class="map-route" id="routeUAE" d="M470,220 C520,190 560,170 600,160"/>
-          <path class="map-route" id="routeSEA" d="M470,220 C520,250 560,260 610,270"/>
-          <path class="map-route" id="routeEU" d="M470,220 C420,180 400,140 380,100"/>
-          <path class="map-route" id="routeFE" d="M470,220 C560,230 650,220 730,200"/>
+          <g class="lane"><path class="map-route" id="routeUAE" d="M470,220 C520,190 560,170 600,160" stroke="#D9A441"/></g>
+          <g class="lane"><path class="map-route" id="routeSEA" d="M470,220 C520,250 560,260 610,270" stroke="#D9A441"/></g>
+          <g class="lane"><path class="map-route" id="routeEU" d="M470,220 C420,180 400,140 380,100" stroke="#D9A441"/></g>
+          <g class="lane"><path class="map-route" id="routeFE" d="M470,220 C560,230 650,220 730,200" stroke="#D9A441"/></g>
           <circle cx="470" cy="220" r="6" fill="#FFFFFF" class="map-dot map-dot-pulse"/>
-          <text x="470" y="245" fill="#F5F4F0" font-size="13" font-family="Manrope, sans-serif" font-weight="700" text-anchor="middle">India</text>
-          <circle cx="600" cy="160" r="4.5" fill="#D9A441" class="map-dot map-dot-pulse"/>
-          <text x="600" y="145" fill="#8D96A3" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Middle East</text>
-          <circle cx="610" cy="270" r="4.5" fill="#D9A441" class="map-dot map-dot-pulse"/>
-          <text x="610" y="292" fill="#8D96A3" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Southeast Asia</text>
-          <circle cx="380" cy="100" r="4.5" fill="#D9A441" class="map-dot map-dot-pulse"/>
-          <text x="380" y="85" fill="#8D96A3" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Europe</text>
-          <circle cx="730" cy="200" r="4.5" fill="#D9A441" class="map-dot map-dot-pulse"/>
-          <text x="730" y="185" fill="#8D96A3" font-size="11" font-family="Inter, sans-serif" text-anchor="middle">Far East</text>`;
+          <text x="470" y="245" fill="#F5F4F0" font-size="13" font-family="Manrope, sans-serif" font-weight="700" text-anchor="middle" class="map-label">India</text>
+          <circle cx="600" cy="160" r="4.5" fill="#D9A441" class="map-dot map-dot-pulse map-dot-main"/>
+          <text x="600" y="145" fill="#8D96A3" font-size="11" font-family="Inter, sans-serif" text-anchor="middle" class="map-label">Middle East</text>
+          <circle cx="610" cy="270" r="4.5" fill="#D9A441" class="map-dot map-dot-pulse map-dot-main"/>
+          <text x="610" y="292" fill="#8D96A3" font-size="11" font-family="Inter, sans-serif" text-anchor="middle" class="map-label">Southeast Asia</text>
+          <circle cx="380" cy="100" r="4.5" fill="#D9A441" class="map-dot map-dot-pulse map-dot-main"/>
+          <text x="380" y="85" fill="#8D96A3" font-size="11" font-family="Inter, sans-serif" text-anchor="middle" class="map-label">Europe</text>
+          <circle cx="730" cy="200" r="4.5" fill="#D9A441" class="map-dot map-dot-pulse map-dot-main"/>
+          <text x="730" y="185" fill="#8D96A3" font-size="11" font-family="Inter, sans-serif" text-anchor="middle" class="map-label">Far East</text>`;
             if (loading) setTimeout(() => { loading.style.opacity = '0'; setTimeout(() => loading.remove(), 400); }, 900);
             animateMapReveal();
           });
